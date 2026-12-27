@@ -2,7 +2,6 @@ import express, { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import helmet from 'helmet';
-import morgan from 'morgan';
 import dotenv from 'dotenv';
 import connectDB from './config/db';
 import { apiLimiter } from './middleware/rateLimiter';
@@ -43,9 +42,7 @@ app.use(
   })
 );
 
-if (process.env.NODE_ENV !== 'test') {
-  app.use(morgan(isProd ? 'combined' : 'dev'));
-}
+
 
 app.use(express.json({ limit: '1mb' }));
 
