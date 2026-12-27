@@ -1,7 +1,11 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { ApiErrorResponse } from '../types';
 
-const rawBaseUrl = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+const importMetaEnv = (
+  import.meta as unknown as { env?: Record<string, string | undefined> }
+).env;
+
+const rawBaseUrl = importMetaEnv?.VITE_API_URL?.trim();
 const normalizedBaseUrl = rawBaseUrl ? rawBaseUrl.replace(/\/+$/, '') : '/api';
 
 const api = axios.create({
