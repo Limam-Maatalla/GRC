@@ -10,7 +10,7 @@ const normalizedBaseUrl = rawBaseUrl ? rawBaseUrl.replace(/\/+$/, '') : '/api';
 
 const api = axios.create({
   baseURL: normalizedBaseUrl,
-  timeout: 15000,
+  timeout: 60000,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
